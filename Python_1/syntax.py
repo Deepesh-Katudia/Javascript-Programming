@@ -31,6 +31,18 @@ print(low[::2]) # every alternate element
 
 print(low)
 
+def main():
+    # Print a greeting to the terminal
+    phrase = "Hello, World!"
+    print(phrase)
+    
+    # Count only the alphabetic characters in the phrase
+    letter_count = sum(1 for char in phrase if char.isalpha())
+    print(f"This phrase contains {letter_count} letters.")
+
+if __name__ == "__main__":
+    main()
+
 
 
 

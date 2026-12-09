@@ -47,7 +47,11 @@ def count_evens(nums):
     Pattern: loop + condition + a counter.  (like fizzbuzz)
     COMPLEXITY: time ?, space ?
     """
-    raise NotImplementedError
+    count = 0
+    for num in nums:
+        if num % 2 == 0:
+            count += 1
+    return count
 
 
 def sum_digits(n):
@@ -61,7 +65,14 @@ def sum_digits(n):
     Use abs(n) first so the negative case behaves.
     COMPLEXITY: time ?, space ?
     """
-    raise NotImplementedError
+    n = abs(n)
+    total = 0
+    
+    while n > 0:
+        total += n % 10  # Extract the last digit and add to total
+        n //= 10         # Remove the last digit
+        
+    return total
 
 
 def is_perfect_square(n):

@@ -76,18 +76,16 @@ def sum_digits(n):
 
 
 def is_perfect_square(n):
-    """True if n is a whole number squared (0, 1, 4, 9, 16, 25, ...).
+    if n < 0:
+        return False
 
-    is_perfect_square(16) -> True     (4 * 4)
-    is_perfect_square(2) -> False
-    is_perfect_square(0) -> True
-    is_perfect_square(-4) -> False
+    i = 0
+    while i * i <= n:
+        if i * i == n:
+            return True
+        i += 1
 
-    Pattern: count i upward while i * i <= n, return early.  (like is_prime)
-    Do NOT use n ** 0.5 -- the whole point is the loop.
-    COMPLEXITY: time ?, space ?
-    """
-    raise NotImplementedError
+    return False
 
 
 # =============================================================================

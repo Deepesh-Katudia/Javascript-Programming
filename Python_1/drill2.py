@@ -94,66 +94,51 @@ def is_perfect_square(n):
 
 
 def smallest_positive(nums):
-    """Return the smallest value that is greater than 0, or None if
-    there isn't one.
-
-    smallest_positive([3, -1, 0, 5, 2]) -> 2
-    smallest_positive([-1, -2]) -> None
-    smallest_positive([0]) -> None       (0 is not positive)
-    smallest_positive([]) -> None
-
-    Pattern: start at None, replace it when you find something better.
-    (like second_largest)
-    COMPLEXITY: time ?, space ?
-    """
-    raise NotImplementedError
+    best = None
+    for x in nums:
+        if x > 0 and (best is None or x < best):
+            best = x
+    return best
 
 
 def running_max(nums):
-    """Return a NEW list where position i holds the largest value seen
-    in nums from the start up to and including position i.
+    if not nums:
+        return []
 
-    running_max([3, 1, 4, 1, 5]) -> [3, 3, 4, 4, 5]
-    running_max([-1, -5]) -> [-1, -1]
-    running_max([]) -> []
+    result = []
+    best = nums[0]
 
-    Pattern: carry a "best so far" AND append it every step.
-    (max_profit's bookkeeping + fizzbuzz's list building)
-    COMPLEXITY: time ?, space ?
-    """
-    raise NotImplementedError
+    for num in nums:
+        if num > best:
+            best = num
+        result.append(best)
+
+    return result
 
 
 def longest_run(nums):
-    """Length of the longest stretch of EQUAL values sitting next to
-    each other.
+  if not nums:
+    return 0
 
-    longest_run([1, 1, 2, 2, 2, 3]) -> 3     (the three 2s)
-    longest_run([1, 2, 3]) -> 1
-    longest_run([4, 4, 4, 4]) -> 4
-    longest_run([]) -> 0
+  best = 1
+  current = 1
 
-    Pattern: a current counter and a best counter. When the value changes,
-    the current run resets to 1.
-    COMPLEXITY: time ?, space ?
-    """
-    raise NotImplementedError
+  for i in range(1, len(nums)):
+    if nums[i] == nums[i - 1]:
+      current += 1
+      if current > best:
+        best = current
+    else:
+      current = 1
+
+  return best
 
 
 def is_sorted(nums):
-    """True if the list is in non-decreasing order (equal neighbours are
-    allowed).
-
-    is_sorted([1, 2, 2, 3]) -> True
-    is_sorted([3, 1]) -> False
-    is_sorted([]) -> True
-    is_sorted([5]) -> True
-
-    Pattern: compare each item with the one before it. One loop.
-    Hint: loop i from 1, compare nums[i] against nums[i - 1].
-    COMPLEXITY: time ?, space ?
-    """
-    raise NotImplementedError
+    for i in range(1, len(nums)):
+        if nums[i] < nums[i - 1]:
+            return False
+    return True
 
 
 # =============================================================================

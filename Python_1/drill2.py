@@ -160,7 +160,9 @@ def last_k(items, k):
     accident - here it bites.
     COMPLEXITY: time ?, space ?
     """
-    raise NotImplementedError
+    if k <= 0:
+        return []
+    return items[-k:]
 
 
 # =============================================================================
@@ -182,19 +184,13 @@ def reverse_in_place(nums):
 
 
 def remove_value(nums, val):
-    """Remove every copy of `val` IN PLACE. Return the number of items
-    that remain. The first `k` slots of nums must hold the survivors in
-    their original order. Whatever sits past slot k does not matter.
+    left = 0
+    right = len(nums) - 1
 
-    nums = [3, 2, 2, 3]; remove_value(nums, 3) -> 2, nums starts [2, 2]
-    nums = [2, 2];       remove_value(nums, 2) -> 0
-    nums = [1, 2, 3];    remove_value(nums, 4) -> 3, nums starts [1, 2, 3]
-
-    Pattern: the write pointer.  (exactly move_zeroes, minus pass 2)
-    This is LeetCode 27 "Remove Element" - a real interview question.
-    COMPLEXITY: time ?, space ?
-    """
-    raise NotImplementedError
+    while left < right:
+        nums[left], nums[right] = nums[right], nums[left]
+        left += 1
+        right -= 1
 
 
 # =============================================================================
@@ -203,38 +199,35 @@ def remove_value(nums, val):
 
 
 def has_pair_with_sum(nums, target):
-    """True if SOME two DIFFERENT positions hold values adding to target.
-
-    has_pair_with_sum([1, 2, 3, 4], 7) -> True    (3 + 4)
-    has_pair_with_sum([1, 2, 3], 100) -> False
-    has_pair_with_sum([5], 5) -> False            (needs two positions)
-    has_pair_with_sum([3, 3], 6) -> True
-
-    Pattern: nested loops, inner starts at i + 1, return early.
-    (like two_sum, but returning True/False instead of indexes)
-    COMPLEXITY: time ?, space ?
-    """
-    raise NotImplementedError
+    n = len(nums)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if nums[i] + nums[j] == target:
+                return True
+    return False
 
 
 def sorted_squares(nums):
-    """STRETCH. nums is sorted ascending and may contain negatives.
-    Return a NEW list of their squares, sorted ascending.
+    n = len(nums)
+    result = [0] * n
+    left = 0
+    right = n - 1
+    write_idx = n - 1
 
-    sorted_squares([-4, -1, 0, 3, 10]) -> [0, 1, 9, 16, 100]
-    sorted_squares([-7, -3, 2, 3, 11]) -> [4, 9, 9, 49, 121]
-    sorted_squares([]) -> []
+    while left <= right:
+        left_sq = nums[left] * nums[left]
+        right_sq = nums[right] * nums[right]
 
-    The easy way: square everything, then sort. O(n log n). Do that first.
+        if left_sq > right_sq:
+            result[write_idx] = left_sq
+            left += 1
+        else:
+            result[write_idx] = right_sq
+            right -= 1
 
-    Then the two-pointer way, O(n): the BIGGEST square is always at one
-    end or the other (most negative, or most positive). Put a pointer at
-    each end, compare the two squares, take the bigger one, and fill the
-    result list from the BACK forwards.
+        write_idx -= 1
 
-    COMPLEXITY: time ?, space ?
-    """
-    raise NotImplementedError
+    return result
 
 
 # =============================================================================
